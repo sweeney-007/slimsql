@@ -1,0 +1,42 @@
+[project]
+name = "slimsql"
+version = "0.1.0"
+description = "Make an open LLM small, fast and good at text-to-SQL: quantization, LoRA, a FastAPI service and measured experiments."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch==2.2.2",  # last release with Intel Mac wheels; pinned so every platform matches
+    "numpy<2",
+    "transformers>=4.45,<5",
+    "peft>=0.13,<0.18",
+    "accelerate>=0.34",
+    "datasets>=3.0",
+    "pyarrow<20",  # newer pyarrow needs NumPy 2, but torch 2.2 (last Intel Mac build) needs NumPy 1
+    "sqlglot>=25",
+    "fastapi[standard]>=0.115",
+    "pydantic-settings>=2.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+# Docker/Linux: CPU-only PyTorch wheels (~200 MB instead of ~2.5 GB of CUDA libraries)
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

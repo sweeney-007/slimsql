@@ -1,0 +1,10 @@
+.venv
+data
+runs
+runs_log.txt
+notebooks
+docs
+tests
+.git
+.github
+*.md

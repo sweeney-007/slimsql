@@ -1,0 +1,38 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 16,
+    "ok": 16,
+    "req_per_s": 0.42,
+    "p50_s": 2.23,
+    "p95_s": 3.73,
+    "mean_batch": 1
+  },
+  {
+    "concurrency": 4,
+    "requests": 16,
+    "ok": 16,
+    "req_per_s": 0.84,
+    "p50_s": 3.99,
+    "p95_s": 7.46,
+    "mean_batch": 4
+  },
+  {
+    "concurrency": 8,
+    "requests": 16,
+    "ok": 16,
+    "req_per_s": 0.75,
+    "p50_s": 10.63,
+    "p95_s": 12.44,
+    "mean_batch": 8
+  },
+  {
+    "concurrency": 16,
+    "requests": 16,
+    "ok": 16,
+    "req_per_s": 0.97,
+    "p50_s": 13.94,
+    "p95_s": 16.44,
+    "mean_batch": 8
+  }
+]

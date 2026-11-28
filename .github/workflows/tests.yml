@@ -1,0 +1,23 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t slimsql .
+      - name: smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name s slimsql
+          for i in $(seq 1 60); do curl -sf localhost:8000/ready && break; sleep 5; done
+          curl -sf localhost:8000/v1/sql -H 'content-type: application/json' \
+            -d '{"question": "How many users are there?", "schema": "CREATE TABLE users (id INT, name TEXT);"}'

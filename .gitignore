@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/
+runs/*
+!runs/.gitkeep
+runs_log.txt
+.DS_Store
+.ipynb_checkpoints/
+
+# local plans and notes, never published
+private/
