@@ -17,7 +17,10 @@ jobs:
       - run: docker build -t slimsql .
       - name: smoke test the container
         run: |
-          docker run -d -p 8000:8000 --name s slimsql
+          docker run -d -p 8000:8000 --name slimsql-smoke slimsql
           for i in $(seq 1 60); do curl -sf localhost:8000/ready && break; sleep 5; done
           curl -sf localhost:8000/v1/sql -H 'content-type: application/json' \
             -d '{"question": "How many users are there?", "schema": "CREATE TABLE users (id INT, name TEXT);"}'
+      - name: container logs on failure
+        if: failure()
+        run: docker logs slimsql-smoke || true
